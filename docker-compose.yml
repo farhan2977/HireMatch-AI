@@ -1,0 +1,57 @@
+# Hardened single-host Docker Compose setup for local testing or AWS EC2.
+# Defaults to Public Demo Mode (session-only uploads, masked PII, synthetic data).
+# Mounts a named volume at /app/data for legitimate persistent SQLite data when
+# HIREMATCH_DEMO_MODE=false.
+
+services:
+  hirematch-ai:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: hirematch-ai:local
+    container_name: hirematch-ai
+    restart: unless-stopped
+    # Bind to loopback by default (place behind Nginx/Caddy HTTPS reverse proxy).
+    # For direct local testing only, change to "8501:8501".
+    ports:
+      - "127.0.0.1:8501:8501"
+    environment:
+      - PORT=8501
+      - HIREMATCH_DEMO_MODE=${HIREMATCH_DEMO_MODE:-true}
+      - HIREMATCH_DATA_DIR=/app/data
+      - HOME=/tmp
+      - TMPDIR=/tmp
+      - HF_HOME=/app/model_cache
+      - SENTENCE_TRANSFORMERS_HOME=/app/model_cache
+      - HF_HUB_OFFLINE=1
+      - TRANSFORMERS_OFFLINE=1
+      - OMP_NUM_THREADS=2
+      - OPENBLAS_NUM_THREADS=2
+      - MKL_NUM_THREADS=2
+      - TOKENIZERS_PARALLELISM=false
+      - STREAMLIT_SERVER_MAX_UPLOAD_SIZE=5
+      - STREAMLIT_BROWSER_GATHER_USAGE_STATS=false
+      - STREAMLIT_SERVER_ENABLE_XSRF_PROTECTION=true
+      - STREAMLIT_CLIENT_SHOW_ERROR_DETAILS=none
+    volumes:
+      - hirematch_data:/app/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,noexec,nosuid
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    # Recommended ceiling for comfortable CPU inference; adjust to match host RAM.
+    mem_limit: 1536m
+    mem_reservation: 768m
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  hirematch_data:
+    driver: local

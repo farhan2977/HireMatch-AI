@@ -1,0 +1,41 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Version control
+.git/
+.gitignore
+
+# Local databases, WAL journals, private resumes, and runtime job exports
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/*.sqlite
+data/*.sqlite3
+data/resumes/
+data/jobs/
+sample_resumes/
+
+# Secrets & local environment files
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Tests, docs, logs, and editor artifacts
+tests/
+pytest.ini
+README.md
+PROJECT_GUIDE.md
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

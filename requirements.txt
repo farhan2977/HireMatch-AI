@@ -1,0 +1,7 @@
+streamlit
+altair
+pymupdf
+pandas
+scikit-learn
+numpy
+sentence-transformers

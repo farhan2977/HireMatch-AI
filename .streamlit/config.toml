@@ -1,0 +1,49 @@
+# Streamlit dual theme for HireMatch AI aligned with DESIGN.md.
+# Enables Streamlit 1.67.0 native Custom Theme Light, Custom Theme Dark,
+# and Custom Theme Auto so canvas-rendered widgets (st.dataframe, st.json)
+# switch cleanly alongside our CSS custom properties.
+
+[theme]
+baseRadius = "6px"
+buttonRadius = "6px"
+showWidgetBorder = true
+showSidebarBorder = true
+
+[theme.light]
+primaryColor = "#171717"
+backgroundColor = "#fafafa"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#171717"
+linkColor = "#0070f3"
+borderColor = "#ebebeb"
+dataframeBorderColor = "#ebebeb"
+dataframeHeaderBackgroundColor = "#f5f5f5"
+dataframeHeaderTextColor = "#666666"
+codeBackgroundColor = "#f5f5f5"
+codeTextColor = "#171717"
+
+[theme.dark]
+primaryColor = "#ededed"
+backgroundColor = "#0a0a0a"
+secondaryBackgroundColor = "#111111"
+textColor = "#ededed"
+linkColor = "#3291ff"
+borderColor = "#262626"
+dataframeBorderColor = "#262626"
+dataframeHeaderBackgroundColor = "#1a1a1a"
+dataframeHeaderTextColor = "#949494"
+codeBackgroundColor = "#1a1a1a"
+codeTextColor = "#ededed"
+
+[server]
+headless = true
+maxUploadSize = 5
+enableXsrfProtection = true
+enableCORS = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = "none"
